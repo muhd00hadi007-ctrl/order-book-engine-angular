@@ -1,0 +1,104 @@
+:host {
+  display: block;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 24px;
+  margin-bottom: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 18px;
+}
+.logo {
+  color: var(--accent);
+  font-size: 22px;
+}
+.symbol {
+  display: grid;
+  gap: 4px;
+}
+.symbol .row {
+  display: flex;
+  gap: 6px;
+}
+.symbol input {
+  width: 130px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+}
+.err {
+  color: var(--sell);
+  font-size: 12px;
+}
+.levels select {
+  width: 90px;
+}
+.conn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--warn);
+}
+.conn[data-state='live'] .dot {
+  background: var(--buy);
+}
+.conn[data-state='error'] .dot {
+  background: var(--sell);
+}
+.conn[data-state='error'] {
+  color: var(--sell);
+}
+.banner {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--sell);
+  background: var(--sell-bg);
+  border-radius: 8px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(360px, 1.4fr) minmax(260px, 0.9fr);
+  gap: 16px;
+  align-items: start;
+}
+.col-mid {
+  display: grid;
+  gap: 16px;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .col-mid {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+@media (max-width: 640px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

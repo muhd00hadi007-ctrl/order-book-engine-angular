@@ -1,0 +1,65 @@
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">▤</span>
+    <h1>Order Book</h1>
+  </div>
+
+  <form class="symbol" (ngSubmit)="go()" novalidate>
+    <label class="field">
+      Symbol
+      <span class="row">
+        <input
+          name="symbol"
+          maxlength="12"
+          autocomplete="off"
+          spellcheck="false"
+          [ngModel]="symbolInput()"
+          (ngModelChange)="symbolInput.set($event.toUpperCase())"
+          [class.invalid]="symbolError()"
+          aria-describedby="symbol-err"
+        />
+        <button type="submit" class="btn primary">Open</button>
+      </span>
+    </label>
+    @if (symbolError()) {
+      <span id="symbol-err" class="err" role="alert">{{ symbolError() }}</span>
+    }
+  </form>
+
+  <label class="field levels">
+    Depth levels
+    <select [ngModel]="store.levels()" (ngModelChange)="setLevels($event)" name="levels">
+      @for (n of [5, 10, 20, 50, 100]; track n) {
+        <option [ngValue]="n">{{ n }}</option>
+      }
+    </select>
+  </label>
+
+  <div class="conn" role="status" [attr.data-state]="store.connection()">
+    <span class="dot" aria-hidden="true"></span>
+    @switch (store.connection()) {
+      @case ('live') {
+        <span>Live · updated {{ store.lastUpdate() | date: 'HH:mm:ss' }}</span>
+      }
+      @case ('error') {
+        <span>Disconnected</span>
+      }
+      @default {
+        <span>Connecting…</span>
+      }
+    }
+  </div>
+</header>
+
+@if (store.error(); as e) {
+  <p class="banner" role="alert">{{ e }}</p>
+}
+
+<main class="layout">
+  <app-depth-ladder class="col-ladder" />
+  <div class="col-mid">
+    <app-order-ticket />
+    <app-my-orders />
+  </div>
+  <app-recent-trades class="col-trades" />
+</main>
